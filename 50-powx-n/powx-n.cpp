@@ -1,30 +1,28 @@
+
 class Solution {
 public:
     double myPow(double x, int n) {
 
-        if(n == 0) return 1.0;
-        if(x == 0) return 0.0;
-        if(x == 1) return 1.0;
+        long double base = x;
+        long long power = n;
 
-        long binform = n;
-
-        if(binform < 0) {
-            x = 1 / x;
-            binform = -binform;
+        if (power < 0) {
+            base = 1.0L / base;
+            power = -power;
         }
 
-        double ans = 1;
+        long double ans = 1.0L;
 
-        while(binform > 0) {
+        while (power > 0) {
 
-            if(binform % 2 == 1) {
-                ans = ans * x;
+            if (power % 2 == 1) {
+                ans *= base;
             }
 
-            x = x * x;
-            binform = binform / 2;
+            base *= base;
+            power /= 2;
         }
 
-        return ans;
+        return (double)ans;
     }
 };
